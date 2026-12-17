@@ -194,3 +194,13 @@ html:not(.realistic) #game:has(#hud:not([hidden])) #actors:after{
  background:url(room.svg) center/100% 100%;
  clip-path:url(#bedEdge);
 }
+
+/* Team credit on both selection screens. */
+#setup[hidden] + #credit{display:none}
+#credit{text-align:center;color:#dfd2ee;font-size:13px;line-height:20px;padding:8px 16px max(16px,env(safe-area-inset-bottom));text-wrap:balance}
+#credit strong{color:var(--pale-mint);font-weight:600}
+@media(min-width:721px){
+ #setup{min-height:calc(100svh - var(--bar) - 44px);padding-block:18px}
+ @media(orientation:landscape){.poster{width:min(100%,calc((100svh - var(--bar) - 80px)*.8),65svh);min-width:min(100%,240px)}}
+}
+@media(max-width:720px){#credit{font-size:12px}}
