@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="300" viewBox="0 0 1500 300" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="timber" x2="0" y2="1">
+   <stop stop-color="#100c0b"/><stop offset=".25" stop-color="#63402b"/><stop offset=".65" stop-color="#8c6443"/><stop offset="1" stop-color="#1a1212"/>
+  </linearGradient>
+  <linearGradient id="light">
+   <stop stop-color="#0a0809" stop-opacity=".9"/><stop offset=".32" stop-color="#21181c" stop-opacity=".5"/><stop offset=".5" stop-color="#efa662" stop-opacity=".15"/><stop offset=".75" stop-color="#161725" stop-opacity=".35"/><stop offset="1" stop-color="#050609" stop-opacity=".85"/>
+  </linearGradient>
+  <filter id="weave"><feTurbulence type="fractalNoise" baseFrequency=".53 .94" numOctaves="3" stitchTiles="stitch"/></filter>
+  <pattern id="rug" width="36" height="12" patternUnits="userSpaceOnUse"><path fill="none" stroke="#c5a885" stroke-opacity=".18" stroke-width="2" d="M0 6 18 0 36 6 18 12Z"/></pattern>
+ </defs>
+ <rect width="1500" height="300" fill="url(#timber)"/>
+ <path d="M0 18H1500M0 45H1500M0 81H1500M0 143H1500M150 0L0 40M1320 0L1500 50M300 0L0 103M1190 0L1500 109M470 0L0 235M1030 0L1500 235M620 0L341 300M880 0L1159 300M750 0V300" stroke="#140b09" opacity=".6" stroke-width="2"/>
+ <path d="M-300 300 359 40H1141L1800 300Z" fill="#443837" stroke="#171012" stroke-width="5"/>
+ <path d="M-300 300 359 40H1141L1800 300Z" fill="url(#rug)"/>
+ <path d="M-255 300 377 48H1123L1755 300M-209 300 394 54H1106L1709 300" stroke="#af9172" stroke-width="3" fill="none" opacity=".65"/>
+ <rect width="1500" height="300" fill="url(#light)"/>
+ <rect width="1500" height="300" filter="url(#weave)" opacity=".21"/>
+</svg>

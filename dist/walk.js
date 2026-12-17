@@ -18,7 +18,8 @@ function drawWalker(canvas,look,phase,tuck=0){
   const shirt=outfits[(id*3+Math.floor(id/8))%8],skin=complexions[id],pants=denim[id%5];
   const ink='#271834',cream='#fff3d6';
   const sway=Math.cos(phase),lift=Math.sin(phase),bob=3*Math.cos(phase*2);
-  const waist=99+5*sway,shoulder=99+2*sway;
+  const lean=beer ? sway*.5 : sway;
+  const waist=99+5*lean,shoulder=99+2*lean;
   const width=[34,31,37,32,39][id%5];
   ctx.setTransform(canvas.width/200,0,0,canvas.width/200,0,0);
   ctx.clearRect(0,0,200,460);
@@ -34,11 +35,14 @@ function drawWalker(canvas,look,phase,tuck=0){
   function shape(path,color){
     const p=new Path2D(path);ctx.fillStyle=color;ctx.fill(p);ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.stroke(p);
   }
+  // Keep the supporting shoe planted while the other foot swings forward.
+  const ankleLift=side=>35*Math.max(0,-side*sway)+43*Math.max(0,-side*lift);
+  const support=Math.min(ankleLift(-1),ankleLift(1));
   function leg(side){
     const z=side*sway,raised=Math.max(0,-side*lift);
     const hip=[waist+side*17,241+bob];
     const knee=[99+side*(19+6*raised),323-13*raised+4*z+bob];
-    const foot=[99+side*(16+4*raised-2*z),416-35*Math.max(0,-z)-43*raised];
+    const foot=[99+side*(16+4*raised-2*z),426+support-ankleLift(side)];
     knee[0]+=side*14*tuck;
     knee[1]-=42*tuck;
     foot[0]+=side*11*tuck;
@@ -58,7 +62,7 @@ function drawWalker(canvas,look,phase,tuck=0){
     const elbow=[shoulder+side*(width+17+5*forward),195+bob-7*forward];
     const hand=[shoulder+side*(width+9-15*forward),226+bob-26*forward-8*Math.max(0,forward)];
     if(beer && side===1){
-      hand[0]=158+6*forward;
+      hand[0]=158+3*forward;
       hand[1]=192+bob-9*forward-12*tuck;
       elbow[1]+=10;
     }else{
@@ -70,7 +74,7 @@ function drawWalker(canvas,look,phase,tuck=0){
     limb([top,elbow,hand],18+forward*2,skin);
     limb([top,[(top[0]+elbow[0])*.5,(top[1]+elbow[1])*.5]],26,shirt);
     if(beer && side===1){
-      ctx.save();ctx.translate(...hand);ctx.rotate(.19+.095*forward);
+      ctx.save();ctx.translate(...hand);ctx.rotate(.19+.0475*forward);
       shape('M-7 -58 H7 V-35 Q16 -29 16 -19 V28 Q16 34 10 34 H-10 Q-16 34 -16 28 V-19 Q-16 -29 -7 -35 Z','#8e401c');
       shape('M-9 -62 H9 V-55 H-9 Z','#ffce4b');
       stroke([[-3,-51],[-3,-37],[-10,-26]],3,'#ffb44d');
@@ -83,7 +87,7 @@ function drawWalker(canvas,look,phase,tuck=0){
   }
   const front=sway>0?1:-1;
   leg(-front);leg(front);arm(beer?-1:front);
-  ctx.save();ctx.translate(waist,130+bob);ctx.rotate(.037*sway);
+  ctx.save();ctx.translate(waist,130+bob);ctx.rotate(.037*lean);
   shape('M-'+width+' 22 Q-'+width+' -2 0 -6 Q'+width+' -2 '+width+' 22 L'+(width+2)+' 116 Q0 125 -'+(width+2)+' 116 Z',shirt);
   stroke([[-width+3,110],[0,114],[width-3,110]],4,'#27183433');
   if(id%3===0){
@@ -98,7 +102,7 @@ function drawWalker(canvas,look,phase,tuck=0){
   ctx.restore();arm(beer?1:-front);
   const face=faceFor(look);
   if(face.naturalWidth){
-    ctx.save();ctx.translate(99+3*sway,77+bob);ctx.rotate(.045*sway);
+    ctx.save();ctx.translate(99+3*lean,77+bob);ctx.rotate(.045*lean);
     const w=124*face.naturalWidth/face.naturalHeight;
     ctx.drawImage(face,-w/2,-66,w,124);ctx.restore();
   }

@@ -131,7 +131,10 @@ function planArrivals(round){
     const bottleIndex=wave===0?0:Math.random()<.2*round.group?Math.floor(Math.random()*round.group):-1;
     for(let i=0;i<round.group;i++){
       const lane=direction*((i+.5)/round.group-.5)*(four?96:70);
-      times.push({time:start+i*round.stagger+Math.random()*160,lane,hop:i===windowIndex,beer:i===bottleIndex});
+      const beer=i===bottleIndex;
+      const scheduled=start+i*round.stagger+Math.random()*160;
+      const time=beer && i>0 ? scheduled-.2*(scheduled-times[times.length-1].time) : scheduled;
+      times.push({time,lane,hop:i===windowIndex,beer});
     }
   }
   return times;
@@ -178,7 +181,7 @@ function spawn(arrival){
   else if(!hop&&Math.random()<.3){const say=document.createElement('span');say.textContent=pick(lines);b.append(say)}
   const a={b,hop,paused:0,freezeUntil:0,born:arrival.time,travel:(hop?320:0)+(beer?350:0)+round.fastest+Math.random()*round.variation,
     dx:arrival.lane+(Math.random()-.5)*6,wave:Math.random()*Math.PI*2,
-    swerve:round.swerve,entry:arrival.lane*.105,id:null,down:0,distance:0,done:false};
+    swerve:beer ? round.swerve*.5 : round.swerve,entry:arrival.lane*.105,id:null,down:0,distance:0,done:false};
   a.image=image;
   a.animated=animated;
   a.cycle=490+.18*a.travel;
@@ -237,31 +240,35 @@ function frame(now){
     }
     const four=month===3;
     // Step through the open doorway, then fan out into the swipe lanes.
-    const emerge=Math.min(1,age/460);
+    const emerge=Math.min(1,age/360);
     const spread=emerge*emerge*(3-2*emerge);
-    const landing=19;
-    const entry=a.hop?landing:a.entry+(.52*a.dx-a.entry)*spread;
+    const landing=14;
+    // Clear the jamb before moving sideways. The window arc also ends on the rug.
+    const fan=Math.min(1,Math.max(0,(age-240)/510));
+    const lateral=fan*fan*(3-2*fan);
+    const entry=a.hop?landing:a.entry*.4+(.57*a.dx-a.entry*.4)*lateral;
     const flight=jump?Math.min(1,age/jump):1;
     const arc=a.animated?Math.sin(Math.PI*flight):0;
     walk(a,age,arc);
     a.b.classList.toggle('airborne',flight<1);
-    const depth=.28*t+.72*t*t;
-    const dodge=Math.sin(t*8+a.wave)*Math.sin(t*Math.PI)*a.swerve;
+    const depth=.58*t+.42*t*t;
+    const dodge=Math.sin(t*8+a.wave)*Math.sin(t*Math.PI)*a.swerve*lateral;
     const left=50+entry*(1-depth)+a.dx*depth+dodge+((realistic?windowEntry:31)-landing)*(1-flight);
     const rise=a.hop?1-flight:1-spread;
     // The floor ends at the duvet. Keep the full catch duration on that floor.
-    const floor=realistic?75:69;
-    const bedside=realistic?78.5:80;
-    const feetY=floor+(bedside-floor)*depth-(floor-(a.hop?47:64))*rise-11*arc;
-    const height=43+14*depth-(a.hop?17:8)*rise;
-    const edge=four?'min('+height*.19+'cqh, 12cqw)':height*.19+'cqh';
+    const floor=realistic?74:75;
+    const bedside=realistic?85:87;
+    const feetY=floor+(bedside-floor)*depth-(floor-(a.hop?55:68))*rise-5*arc;
+    const height=Math.min(feetY-16,55+15*depth-(a.hop?16:3)*rise);
+    const widthLimit=74+20*depth-(a.hop?11:4)*rise;
+    const edge=four?'min('+height*.2+'cqh, '+widthLimit*.2+'cqw)':height*.2+'cqh';
     a.b.style.left='clamp('+edge+', '+left+'%, calc(100% - '+edge+'))';
     // Fade in each arrival and reveal the jumper above the sill.
-    const reveal=Math.min(1,age/180);
+    const reveal=Math.min(1,age/125);
     a.b.style.opacity=reveal<1?String(reveal):'';
     a.b.style.clipPath=a.hop&&reveal<1?'inset(0 0 '+(1-reveal)*73+'% 0)':'';
     a.b.style.top=feetY+'%';
-    a.b.style.height=four?'min('+height+'%, '+(48+8*depth-(a.hop?20:8)*rise)+'cqw)':height+'%';
+    a.b.style.height=four?'min('+height+'%, '+widthLimit+'cqw)':height+'%';
     a.b.style.zIndex=Math.round(10+90*t);
   }
   active=active.filter(a=>!a.done);

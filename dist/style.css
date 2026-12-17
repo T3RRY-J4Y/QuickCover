@@ -4,7 +4,7 @@
 header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);border-bottom:1px solid #3b433b;background:#121814;position:relative;z-index:10}.brand{font:bold 17px var(--font);letter-spacing:.14em;display:flex;gap:12px;align-items:center}#sound,#back{padding:9px 15px;border:1px solid #6c7268;border-radius:4px;background:#1b231e;font-size:14px}#sound span{color:var(--pale-mint);margin-right:5px}
 #setup{max-width:1390px;min-height:calc(100dvh - var(--bar));margin:auto;padding:clamp(20px,4vh,44px) 5vw;display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}.poster{isolation:isolate;position:relative;overflow:hidden;height:min(74svh,700px);min-height:460px;border:1px solid #7d7c62;background:#23382e;border-radius:3px}.scenery{position:absolute;inset:0;background:linear-gradient(180deg,#09181166,transparent 50%,#0e131933),url(poster.webp) center 67%/cover;z-index:-1}.posterTitle{position:absolute;left:6%;right:3%;top:7%}h1{margin:0;font:900 clamp(38px,4.5vw,75px)/.93 var(--font);letter-spacing:-.073em;color:#fff4dd;text-shadow:0 3px 12px #18201783}h1 em{color:var(--mint);font-style:normal}.coverCaption{position:absolute;left:6%;bottom:4%;border-left:3px solid var(--mint);padding:4px 10px;text-shadow:0 1px 5px #000;font-weight:bold;color:#fff}.step,.eyebrow{font:700 12px/1.4 var(--font);letter-spacing:.14em;color:var(--mint)}.step{display:flex;gap:5px;align-items:center}.step span{margin-right:12px}.step i{width:28px;height:3px;background:var(--mint)}.step i:last-child{background:#50584b}.second .step i:last-child{background:var(--mint)}h2{font:bold clamp(32px,4vw,60px)/1.02 var(--font);letter-spacing:-.05em;margin:16px 0 30px}#options{display:grid;gap:11px}.choice{height:78px;display:flex;align-items:center;gap:18px;padding:0 21px 0 0;text-align:left;background:#222b25;border:1px solid #536053;border-radius:4px;overflow:hidden;font-weight:700;font-size:20px;transition:background .16s,border-color .16s,transform .16s}.choice:hover{background:#31392c;border-color:var(--mint);transform:translateX(3px)}.thumb{width:84px;height:100%;background:linear-gradient(125deg,#515347,#2a322c);display:grid;place-items:center;color:var(--pale-mint);font-size:24px}.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}.ring{margin-left:auto;border:1.5px solid #818b7c;width:16px;height:16px;border-radius:50%}.choice:hover .ring{border:4px solid var(--mint)}#back{margin-top:14px}
 #game{position:relative;height:calc(100dvh - var(--bar));overflow:hidden;isolation:isolate;touch-action:none;user-select:none;background:#17201d}#room,#actors{position:absolute;inset:0;overflow:hidden}#room{z-index:-2;container-type:size}#hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;background:#131b18ed;border:1px solid #78827292;border-top:2px solid var(--mint);border-radius:3px;z-index:5;pointer-events:none}.stat{text-align:center;font:bold 20px var(--font);padding:7px 16px;font-variant-numeric:tabular-nums}.stat small{display:block;font:700 10px/1.5 var(--font);color:#c3cabc;white-space:nowrap;letter-spacing:.08em}.stat:first-child{color:var(--mint)}#overlay:not(:empty){position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#10161145;padding:18px;overflow:auto}.panel{position:relative;width:100%;max-width:450px;padding:clamp(22px,3vw,38px);background:#161e19f5;border:1px solid #747762;border-top:3px solid var(--mint);border-radius:4px;box-shadow:0 18px 50px #0006;animation:enter .25s ease-out}.panel h2{margin:13px 0;font-size:clamp(28px,3.2vw,44px)}.panel p{font-size:18px;line-height:1.5;color:#e3e3d9}.panel .keytip{font-size:14px;color:#b6c2b4}.primary{background:var(--mint);border:0;color:#182019;font-weight:bold;border-radius:3px;padding:14px 21px}.primary:hover{background:var(--pale-mint)}.partner{position:absolute;right:4%;bottom:-3%;max-width:56%;height:85%;object-fit:contain;object-position:bottom;filter:brightness(.85) sepia(.12) drop-shadow(0 8px 15px #050a06aa)}#overlay:has(.partner) .panel,.clinic #overlay .panel{justify-self:start;margin-left:6%;max-width:min(43%,480px)}.scoreline,.scores{display:flex;gap:20px}.scores{border-block:1px solid #536052;padding:12px 0;font-size:13px;color:#c2c9ba}.scores b{display:block;margin-top:4px;color:white}.scoreline span{font-weight:700;color:var(--pale-mint)}
-.ex{position:absolute;height:20%;width:auto;aspect-ratio:.44;transform:translate(-50%,-100%);border:0;padding:0;background:transparent;touch-action:none;cursor:grab}.ex:before{content:'';position:absolute;left:23%;right:5%;bottom:1.7%;height:3.6%;border-radius:50%;background:#130d0bb3;filter:blur(3px);transform:skewX(-27deg)}.ex canvas{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 1px 2px #1e140d38)}.ex span{position:absolute;left:50%;top:0;transform:translate(-50%,-100%);padding:5px 9px;white-space:nowrap;background:#162019eb;color:white;border-left:2px solid var(--mint);font:bold clamp(11px,1vw,15px) var(--font)}.ex .cover{display:none;position:absolute;top:-3%;left:2%;width:96%;height:var(--roll,12%);min-height:12%;pointer-events:none}
+.ex{position:absolute;height:20%;width:auto;aspect-ratio:.44;transform:translate(-50%,-100%);border:0;padding:0;background:transparent;touch-action:none;cursor:grab}.ex:before{content:'';position:absolute;left:19%;right:19%;bottom:1.1%;height:3.9%;border-radius:50%;background:#130d0bb3;filter:blur(3px);transform:skewX(-27deg)}.ex canvas{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 1px 2px #1e140d38)}.ex span{position:absolute;left:50%;top:0;transform:translate(-50%,-100%);padding:5px 9px;white-space:nowrap;background:#162019eb;color:white;border-left:2px solid var(--mint);font:bold clamp(11px,1vw,15px) var(--font)}.ex .cover{display:none;position:absolute;top:-3%;left:2%;width:96%;height:var(--roll,12%);min-height:12%;pointer-events:none}
 .ex .cover:before{content:'';position:absolute;inset:0 0 2%;background:url(art/latex-body.webp) center/100% 100% no-repeat}
 .ex .cover:after{content:'';position:absolute;left:0;right:0;bottom:-2%;height:auto;aspect-ratio:5.4;background:url(art/latex-rim.webp) center/100% 100% no-repeat}
 .ex.pulling .cover,.ex.caught .cover{display:block}.ex.caught{animation:capture .45s forwards}.demo{display:block;height:clamp(72px,14svh,140px);width:auto;margin:18px auto 10px;filter:drop-shadow(0 4px 6px #0005)}@keyframes capture{to{opacity:0}}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
@@ -136,7 +136,7 @@ h1{max-width:none}
 .beerProp{position:absolute;translate:-50% -59%;width:13%;height:17%;background:linear-gradient(90deg,#301604,#bd7125 25%,#582408 65%,#301004);clip-path:polygon(30% 0,70% 0,70% 28%,97% 43%,97% 97%,90% 100%,10% 100%,3% 97%,3% 43%,30% 28%);animation:carry .8s ease-in-out alternate infinite}
 .beerProp:before,.beerProp:after{content:'';position:absolute;width:100%;left:0;background:#ffd45a;height:8%}
 .beerProp:after{top:50%;height:32%;background:radial-gradient(ellipse,#c44119 33%,#ffe297 38%,#dea32f)}
-@keyframes carry{to{transform:translateY(7%) rotate(-7deg)}}
+@keyframes carry{to{transform:translateY(3.5%) rotate(-3.5deg)}}
 @media(max-width:720px) and (orientation:portrait){
  .realistic .scenery{background:linear-gradient(90deg,#211630 10%,#211630e6 31%,transparent 64%),url(cover.webp) right 66%/70% auto no-repeat,#211630}
 }
@@ -145,9 +145,9 @@ h1{max-width:none}
 .realistic #game:not(.clinic) #actors:after{
  content:"";position:absolute;pointer-events:none;z-index:110;
  left:50%;top:50%;transform:translate(-50%,-50%);
- width:max(100%,177.6833cqh);height:max(100%,56.2799cqw);
+ width:max(100%,177.6833cqh);height:100%;
  background:url(room.webp) center/100% 100%;
- clip-path:polygon(0 87%,42.8% 86%,43.2% 81%,43.8% 78%,45.3% 75.5%,46.5% 74%,47.7% 73.6%,48.5% 74.5%,49% 77%,49% 81%,48% 86%,52% 86%,51.5% 80%,51.7% 76%,52.3% 74%,53.4% 73.6%,54.6% 74.3%,56% 76.5%,57% 80%,57.5% 86%,100% 87%,100% 100%,0 100%);
+ clip-path:polygon(0 86%,4% 83%,10% 80.1%,16% 80%,22% 82%,30% 81%,38% 83%,42.8% 83%,43.2% 81%,43.8% 78%,45.3% 75.5%,46.5% 74%,47.7% 73.6%,48.5% 74.5%,49% 77%,49% 81%,48% 83%,52% 83%,51.5% 80%,51.7% 76%,52.3% 74%,53.4% 73.6%,54.6% 74.3%,56% 76.5%,57% 80%,57.5% 84%,68% 82%,74% 83%,82% 81.2%,92% 82%,100% 84%,100% 100%,0 100%);
 }
 
 @media(max-width:380px){
@@ -160,3 +160,37 @@ h1{max-width:none}
 .brand img{display:block;width:clamp(32px,calc(var(--bar) - 22px),42px);height:auto;flex:none}
 @media(max-width:540px){.brand img{width:32px}}
 @media(max-width:355px){.brand{font-size:10px;gap:3px;letter-spacing:0}.brand img{width:27px}#sound{font-size:12px;padding:7px 8px}}
+/* Keep the two-swipe marker clear of the scoreboard on the window approach. */
+.ex.airborne .count{left:10%;top:17%;translate:-75% -50%}
+@container (max-height:540px){
+ .ex .count{left:9%;top:17%;translate:-30% -50%}
+ .ex span{font-size:10px;padding:2px 4px}
+}
+
+/* Keep the doorway and floor at a fixed vertical position on wide screens. */
+#game{container-type:size}
+html:not(.realistic) #game:has(#hud:not([hidden])) #room{background-size:max(100%,160cqh) 100%}
+.realistic #game:has(#hud:not([hidden])) #room{
+ background-color:#1d1510;
+ background-position:center top;
+ background-repeat:no-repeat;
+ background-size:max(100%,155cqh) 87%;
+}
+.realistic #game:has(#hud:not([hidden])) #room:before{
+ content:"";position:absolute;left:50%;transform:translateX(-50%);
+ width:max(100%,155cqh);height:33%;bottom:0;
+ background:url(floor.svg) center/100% 100%;
+}
+.realistic #game:has(#hud:not([hidden])) #actors:before{
+ content:"";position:absolute;left:50%;transform:translateX(-50%);top:61.8%;height:5.3%;
+ width:max(22%,34.1cqh);background:linear-gradient(transparent,#22160e 41%,#100c0b);
+}
+.realistic .ex:before{bottom:-1%;background:#060304d9}
+/* Match the duvet seam so the final step goes behind the bed. */
+html:not(.realistic) #game:has(#hud:not([hidden])) #actors:after{
+ content:"";position:absolute;pointer-events:none;z-index:110;
+ left:50%;top:0;transform:translateX(-50%);
+ width:max(100%,160cqh);height:100%;
+ background:url(room.svg) center/100% 100%;
+ clip-path:url(#bedEdge);
+}
