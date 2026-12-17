@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+ <title>Quick Cover</title>
+ <defs>
+  <linearGradient id="mint" x2=".85" y2="1">
+   <stop stop-color="#b0ffea"/><stop offset=".7" stop-color="#59e4c4"/><stop offset="1" stop-color="#31bcaf"/>
+  </linearGradient>
+ </defs>
+ <g transform="rotate(28 32 32)">
+  <path fill="url(#mint)" d="M15 46V25Q15 14 25 10L26 6C27 0 37 0 38 6L39 10Q49 14 49 25V46Z"/>
+  <path fill="none" stroke="#edfff9" stroke-width="3" stroke-linecap="round" d="M20 26Q20 18 27 15"/>
+  <path fill="#24183f" d="M32 40C29 37 22 33 22 28A5.5 5.5 0 0 1 32 25A5.5 5.5 0 0 1 42 28C42 33 35 37 32 40Z"/>
+  <rect x="9" y="49" width="46" height="10" rx="5" fill="#59e4c4"/>
+  <path stroke="#b0ffea" stroke-width="3" stroke-linecap="round" d="M15 52H48"/>
+ </g>
+ <path fill="#b0ffea" d="M13 5Q14 13 21 14Q14 15 13 23Q12 15 5 14Q12 13 13 5Z"/>
+</svg>

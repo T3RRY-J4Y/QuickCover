@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+ <title>Quick Cover</title>
+ <rect width="64" height="64" rx="15" fill="#24183f"/>
+ <g transform="translate(2 2) scale(.94)">
+  <g transform="rotate(28 32 32)">
+   <path fill="#59e4c4" d="M14 45V25Q14 13 25 10L26 5C27 0 37 0 38 5L39 10Q50 13 50 25V45Z"/>
+   <path fill="#24183f" d="M32 40C29 37 21 33 21 27C21 21 28 19 32 24C36 19 43 21 43 27C43 33 35 37 32 40Z"/>
+   <rect x="9" y="49" width="46" height="10" rx="5" fill="#b0ffea"/>
+  </g>
+ </g>
+</svg>

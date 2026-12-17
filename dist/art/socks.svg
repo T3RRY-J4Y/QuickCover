@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 340 150" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="cotton">
+   <stop stop-color="#b5a4cd"/><stop offset=".3" stop-color="#eee3ed"/><stop offset=".63" stop-color="#fff6df"/><stop offset="1" stop-color="#dfcadb"/>
+  </linearGradient>
+  <g id="sock" stroke="#30223f" stroke-width="2.7">
+   <path fill="url(#cotton)" d="M78 158Q89 120 80 92L67 53Q59 30 84 16Q104 4 120 6Q139 7 138 32L134 81Q129 107 146 158Z"/>
+   <path fill="#55c9bc" d="M66 48Q61 28 84 16Q104 4 120 6Q139 7 138 32Q97 28 66 48Z"/>
+   <path fill="none" stroke="#9beede" stroke-width="4" d="M82 28Q98 15 116 15"/>
+   <path fill="#513b78" d="M84 112Q111 103 133 105L135 116Q109 114 84 123Z"/>
+   <path fill="#55c9bc" d="M84 129Q110 120 136 122L139 133Q110 131 82 140Z"/>
+   <path fill="none" stroke="#927ca4" stroke-width="2" d="M84 95q10-5 21-4m27-10q-9-1-15 3"/>
+  </g>
+ </defs>
+ <use xlink:href="#sock" transform="rotate(-4 113 90)"/>
+ <use xlink:href="#sock" transform="translate(340 0) scale(-1 1) rotate(-7 113 90)"/>
+</svg>

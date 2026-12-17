@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24183f"><title>Quick Cover · Keep Your Exes Out of Bed</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><img src="art/quick-cover.svg" width="40" height="40" alt=""> QUICK COVER</div><div class="tools"><button id="settingsButton" aria-haspopup="dialog" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Settings</span></button><button id="sound" aria-label="Mute music and sound effects"><span>♪</span> Sound on</button></div></header>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="settingHead"><h2 id="settingsTitle">Settings</h2><button id="dismiss" aria-label="Close settings">×</button></div>
+<h3>Game style</h3>
+<div class="styles">
+<button data-style="cartoon"><img src="poster.webp" alt=""><span>Cartoon</span></button>
+<button data-style="realistic"><img src="cover.webp" alt=""><span>Realistic</span></button>
+</div>
+<p id="storageNote">Your choice is saved on this device.</p>
+<button id="applyStyle" class="primary">Apply style</button>
+</dialog>
+<main id="setup"><article class="poster"><div class="scenery"></div><div class="posterTitle"><h1>KEEP YOUR <em>EXES</em><br>OUT OF BED</h1></div><div class="coverCaption">A condom game</div></article><section class="choices"><div class="step"><span id="step"></span><i></i><i></i></div><h2 id="prompt"></h2><div id="options"></div><button id="back" hidden>Back</button></section></main><main hidden id="game"><div id="room"></div><div id="actors"></div><img id="feet" alt=""><div id="hud" hidden></div><div id="overlay"></div></main><script src="walk.js"></script><script src="music.js"></script><script src="styles.js"></script><script src="game.js"></script><script src="controls.js"></script></body></html>
